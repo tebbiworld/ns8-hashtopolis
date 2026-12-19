@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.4.2 — 2026-12-20
+
+### Security
+
+- **PHP 8.5.12 → 8.5.14 in the backend.** Two PHP security rounds landed since
+  `8.5.12`: `8.5.13` (19 Nov 2026) fixes CVE-2026-129289 (PHP-FPM request
+  smuggling, potential unauthenticated RCE, CVSS 9.2), and `8.5.14` (17 Dec
+  2026) fixes 15 CVEs (5 critical) — including a use-after-free in the **Apache
+  module (mod_php)**, which is the relevant one here because the backend runs on
+  `php:8.5-apache`. The module rebuilds the Hashtopolis v1.0.1 backend from the
+  upstream Dockerfile on `php:8.5.14-apache` and publishes it as
+  `ghcr.io/tebbiworld/hashtopolis-backend:1.0.1-php8.5.14`. Data, database and
+  settings are unchanged.
+
 ## 1.4.1 — 2026-11-11
 
 ### Security

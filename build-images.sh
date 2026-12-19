@@ -29,7 +29,7 @@ hashtopolis_version="${frontend_image##*:}"
 # upstream image was built on: the published hashtopolis/backend images are
 # only rebuilt with a Hashtopolis release, so they keep a vulnerable PHP for
 # weeks (v1.0.1 runs PHP 8.5.10, affected by CVE-2026-109618/109619).
-php_image="docker.io/library/php:8.5.12-apache"
+php_image="docker.io/library/php:8.5.14-apache"
 php_version="${php_image##*:}"; php_version="${php_version%-apache}"
 backend_image="${repobase,,}/hashtopolis-backend:${hashtopolis_version#v}-php${php_version}"
 # MySQL 8.4 LTS (8.0 reached its end of life in April 2026). A data directory
